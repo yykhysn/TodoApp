@@ -58,11 +58,12 @@ async def register_user(user_to_register: UsersRegisterSchema, db:db_dependency)
         db.flush()
     except IntegrityError as e:
         db.rollback()
-        error_msg = str(e.orig)
-        if "UNIQUE constraint failed: Users.email" == error_msg:
-            status_response_error(400, f"Email already exists: {user_to_register.email}")
-        if "UNIQUE constraint failed: Users.username" == error_msg:
-            status_response_error(400, f"Username already exists: {user_to_register.username}")
+        error_msg = str(e.orig).lower()
+        if "unique" in error_msg:
+            if "email" in error_msg:
+                status_response_error(400, f"Email already exists: {user_to_register.email}")
+            if "username" in error_msg:
+                status_response_error(400, f"Username already exists: {user_to_register.username}")
 
 
 @router.post("/login", status_code=status.HTTP_200_OK)
