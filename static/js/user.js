@@ -82,10 +82,10 @@ if (userRegisterForm) {
                 }
                 // Handle Other Error
                 else {
-                    errMsg = error.detail || "Register Fail";
+                    errMsg = error.detail;
                 }
 
-                alert(`Error:${errMsg}`);
+                alert(`Register Fail!\n${errMsg}`);
             }
         }
         catch (error) {
