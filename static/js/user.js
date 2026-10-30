@@ -45,9 +45,15 @@ if (userRegisterForm) {
     userRegisterForm.addEventListener('submit', async function (event) {
         event.preventDefault();
         const userRegisterData = Object.fromEntries(new FormData(event.target));
-        if (userRegisterData.userPassword !== userRegisterData.userConfirmPassword) {
-            alert("Passwords do not match");
-            return;
+
+        const registerFailInfo = document.getElementById('registerInfoBox');
+        if (userRegisterData.password !== userRegisterData.confirmPassword) {
+             if (registerFailInfo) {
+                 registerFailInfo.textContent = "Passwords do not match"
+                 registerFailInfo.classList.remove('d-none');
+                 registerFailInfo.classList.add('alert-danger');
+                 return;
+             }
         }
 
         const payload = {
