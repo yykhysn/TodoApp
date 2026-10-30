@@ -22,7 +22,12 @@ if (userLoginForm) {
                 document.cookie = `user_access_token=${response_json.access_token}; path=/`;
                 window.location.href = '/todos/todo.html';
             } else {
-                alert(`Error: ${response_json.detail}`);
+                const loginFailInfo = document.getElementById('loginInfoBox');
+                if (loginFailInfo) {
+                    loginFailInfo.textContent = response_json.detail;
+                    loginFailInfo.classList.remove('d-none');
+                    loginFailInfo.classList.add('alert-danger');
+                }
             }
         } catch (error) {
             console.error('User Login Error:', error);
@@ -39,7 +44,6 @@ const userRegisterForm = document.getElementById('registerUserForm');
 if (userRegisterForm) {
     userRegisterForm.addEventListener('submit', async function (event) {
         event.preventDefault();
-
         const userRegisterData = Object.fromEntries(new FormData(event.target));
         if (userRegisterData.userPassword !== userRegisterData.userConfirmPassword) {
             alert("Passwords do not match");
@@ -85,7 +89,11 @@ if (userRegisterForm) {
                     errMsg = error.detail;
                 }
 
-                alert(`Register Fail!\n${errMsg}`);
+                if (registerFailInfo) {
+                    registerFailInfo.textContent = errMsg
+                    registerFailInfo.classList.remove('d-none');
+                    registerFailInfo.classList.add('alert-danger');
+                }
             }
         }
         catch (error) {
